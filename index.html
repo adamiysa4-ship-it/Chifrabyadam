@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شيفرة آدم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+        }
+
+        .welcome-message {
+            text-align: center;
+            color: #666;
+            font-size: 1.3em;
+            margin: 30px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+        }
+
+        .instagram-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .instagram-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: inline-block;
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            transition: transform 0.3s;
+        }
+
+        .instagram-link:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .start-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 15px 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .crypto-section {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .crypto-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .crypto-btn {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: white;
+            background: #667eea;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 10px 0;
+        }
+
+        .crypto-btn:hover {
+            background: #764ba2;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px dashed #667eea;
+            min-height: 80px;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 شيفرة آدم</h1>
+        
+        <div class="welcome-message">
+            مرحباً بكم في موقع شيفرة آدم
+        </div>
+        
+        <div class="instagram-section">
+            <a href="https://instagram.com/Adamiysa4" target="_blank" class="instagram-link">
+                📸 @Adamiysa4
+            </a>
+        </div>
+        
+        <button class="start-btn" onclick="showCryptoSection()">
+            ابدأ
+        </button>
+        
+        <div class="crypto-section" id="cryptoSec">
+            <div class="input-group">
+                <label>✍️ اكتب الكلمة أو النص هنا:</label>
+                <textarea id="inputText" placeholder="اكتب ما تريد تشفيره أو فك تشفيره..."></textarea>
+            </div>
+            
+            <div class="button-group">
+                <button class="crypto-btn" onclick="encrypt()">
+                    🔒 هذا السر تشفير
+                </button>
+                <button class="crypto-btn" onclick="decrypt()">
+                    🔓 فك التشفير
+                </button>
+                <button class="crypto-btn" onclick="clearText()" style="background: #dc3545;">
+                    🧹 مسح
+                </button>
+            </div>
+            
+            <div class="input-group">
+                <label>📝 النتيجة:</label>
+                <textarea id="resultText" placeholder="ستظهر النتيجة هنا..." readonly></textarea>
+            </div>
+        </div>
+        
+        <div class="footer">
+            جميع الحقوق محفوظة © شيفرة آدم 2024
+        </div>
+    </div>
+
+    <script>
+        // دالة إظهار قسم التشفير
+        function showCryptoSection() {
+            document.getElementById('cryptoSec').classList.add('active');
+            document.querySelector('.start-btn').style.display = 'none';
+        }
+        
+        // دالة التشفير (تحويل النص إلى رموز)
+        function encrypt() {
+            let text = document.getElementById('inputText').value;
+            if (text.trim() === '') {
+                alert('الرجاء كتابة نص للتشفير');
+                return;
+            }
+            
+            let encrypted = '';
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                let charCode = text.charCodeAt(i);
+                
+                // تحويل كل حرف إلى رمز مشفر
+                if (char === ' ') {
+                    encrypted += ' '; // المسافة تبقى مسافة
+                } else if (char.match(/[a-zA-Z]/)) {
+                    // تشفير الحروف الإنجليزية
+                    let isUpperCase = char === char.toUpperCase();
+                    let base = isUpperCase ? 65 : 97;
+                    let newCharCode = ((charCode - base + 3) % 26) + base;
+                    encrypted += String.fromCharCode(newCharCode);
+                } else if (char.match(/[ء-ي]/)) {
+                    // تشفير الحروف العربية (تحويل بسيط)
+                    let arabicChars = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+                    let encryptedArabic = 'ةىولمنكقفغعظطضصشسزرذدخحجثتبا';
+                    let index = arabicChars.indexOf(char);
+                    if (index !== -1) {
+                        encrypted += encryptedArabic[index];
+                    } else {
+                        encrypted += char;
+                    }
+                } else {
+                    // للأرقام والرموز
+                    encrypted += String.fromCharCode(charCode + 1);
+                }
+            }
+            
+            document.getElementById('resultText').value = encrypted;
+        }
+        
+        // دالة فك التشفير
+        function decrypt() {
+            let text = document.getElementById('inputText').value;
+            if (text.trim() === '') {
+                alert('الرجاء كتابة النص المشفر');
+                return;
+            }
+            
+            let decrypted = '';
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                let charCode = text.charCodeAt(i);
+                
+                // فك تشفير كل حرف
+                if (char === ' ') {
+                    decrypted += ' '; // المسافة تبقى مسافة
+                } else if (char.match(/[a-zA-Z]/)) {
+                    // فك تشفير الحروف الإنجليزية
+                    let isUpperCase = char === char.toUpperCase();
+                    let base = isUpperCase ? 65 : 97;
+                    let newCharCode = ((charCode - base - 3 + 26) % 26) + base;
+                    decrypted += String.fromCharCode(newCharCode);
+                } else if (char.match(/[ةىولمنكقفغعظطضصشسزرذدخحجثتبا]/)) {
+                    // فك تشفير الحروف العربية
+                    let arabicChars = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+                    let encryptedArabic = 'ةىولمنكقفغعظطضصشسزرذدخحجثتبا';
+                    let index = encryptedArabic.indexOf(char);
+                    if (index !== -1) {
+                        decrypted += arabicChars[index];
+                    } else {
+                        decrypted += char;
+                    }
+                } else {
+                    // للأرقام والرموز
+                    decrypted += String.fromCharCode(charCode - 1);
+                }
+            }
+            
+            document.getElementById('resultText').value = decrypted;
+        }
+        
+        // دالة مسح النصوص
+        function clearText() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('resultText').value = '';
+        }
+        
+        // إضافة تأثير عند الضغط على Enter في textarea
+        document.getElementById('inputText').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                encrypt();
+            }
+        });
+    </script>
+</body>
+</html>
